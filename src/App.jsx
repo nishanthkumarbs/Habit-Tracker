@@ -18,6 +18,7 @@ import Rituals from './pages/Rituals'
 import PetSanctuary from './pages/PetSanctuary'
 import SkillTree from './pages/SkillTree'
 import Ascension from './pages/Ascension'
+import Chronicle from './pages/Chronicle'
 
 // Components
 import BottomNav from './components/BottomNav'
@@ -75,6 +76,7 @@ function App() {
                 <Route path="/pets" element={<PetSanctuary user={session.user} />} />
                 <Route path="/skills" element={<SkillTree user={session.user} />} />
                 <Route path="/ascension" element={<Ascension user={session.user} />} />
+                <Route path="/chronicle" element={<Chronicle user={session.user} />} />
                 <Route path="/lore" element={<WorldLore user={session.user} />} />
                 <Route path="/user/:userId" element={<UserProfile user={session.user} />} />
                 <Route path="/profile" element={<Profile user={session.user} />} />

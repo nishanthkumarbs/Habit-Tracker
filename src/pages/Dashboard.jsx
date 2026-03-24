@@ -106,6 +106,29 @@ const Dashboard = ({ user }) => {
 
   if (loading) return <p>Loading habits...</p>
 
+  if (habits.length === 0) {
+    return (
+      <div className="fade-in welcome-hero-container">
+        <div className="glass-card welcome-hero-card">
+          <div className="welcome-hero-visual">⚔️</div>
+          <h2 className="gradient-text text-3xl font-bold mb-4">Welcome, Great Hero</h2>
+          <p className="opacity-70 mb-8 max-w-md mx-auto">
+            Your saga has not yet begun. To write your legend and ascend to the heavens, you must first commit to your first discipline.
+          </p>
+          <button 
+            onClick={() => {
+                const modalBtn = document.querySelector('.add-habit-nav-btn');
+                if (modalBtn) modalBtn.click();
+            }}
+            className="btn-primary px-8 py-3 rounded-full font-bold shadow-lg transform hover:scale-105 transition-all"
+          >
+            Forge Your First Habit
+          </button>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="fade-in">
       <div className="dashboard-grid">

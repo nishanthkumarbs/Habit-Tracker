@@ -100,6 +100,25 @@ const Profile = ({ user }) => {
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <div className="glass-card stats-card" onClick={() => window.location.href='/pets'} style={{ cursor: 'pointer', border: '1px solid var(--accent-primary)' }}>
+             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div style={{ fontSize: '2rem' }}>🦊</div>
+                <div>
+                  <h4 style={{ margin: 0 }}>Pet Sanctuary</h4>
+                  <p style={{ margin: 0, fontSize: '0.7rem', opacity: 0.7 }}>Level up your companions</p>
+                </div>
+             </div>
+          </div>
+
+          <div className="glass-card stats-card" onClick={() => window.location.href='/chronicle'} style={{ cursor: 'pointer', border: '1px solid var(--accent-secondary)', marginTop: '1rem' }}>
+             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div style={{ fontSize: '2rem' }}>📜</div>
+                <div>
+                  <h4 style={{ margin: 0 }}>View Hero Chronicle</h4>
+                  <p style={{ margin: 0, fontSize: '0.7rem', opacity: 0.7 }}>Your epic history and milestones</p>
+                </div>
+             </div>
+          </div>
         <div className="glass-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.8rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
