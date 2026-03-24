@@ -1,0 +1,32 @@
+.header {
+  padding: 1.5rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.header-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #6366f1, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.025em;
+}
+
+.header-user-welcome {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--surface-color);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--surface-border);
+}
+
+.header-username {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}

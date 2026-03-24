@@ -1,0 +1,28 @@
+.boss-raid-card {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(127, 29, 29, 0.2) 100%);
+  border: 1px solid #ef4444 !important;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.boss-health-bar {
+  height: 12px;
+  background: var(--bg-color);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 1rem 0;
+  border: 1px solid var(--surface-border);
+}
+
+.boss-health-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ef4444, #b91c1c);
+  transition: width 1s ease-in-out;
+}
+
+.boss-sprite {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.5));
+}

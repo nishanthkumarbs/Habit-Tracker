@@ -1,0 +1,172 @@
+.adventure-container {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  background: var(--surface-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding: 2rem;
+  border: 1px solid var(--surface-border);
+}
+
+.adventure-path {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.adventure-node {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--surface-color);
+  border: 4px solid var(--surface-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.adventure-node.completed {
+  background: var(--gradient-primary);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+}
+
+.adventure-node:hover {
+  transform: scale(1.1);
+}
+
+.adventure-node-icon {
+  color: white;
+}
+
+.adventure-node-label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--surface-color);
+  border: 1px solid var(--surface-border);
+  color: var(--text-primary);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.path-line {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 80%;
+  height: 4px;
+  background: var(--surface-border);
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.path-fill {
+  height: 100%;
+  background: var(--gradient-primary);
+  transition: width 0.8s ease;
+}
+
+.avatar-sprite {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.avatar-body {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto;
+  border-radius: 50% 50% 10px 10px;
+  position: relative;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.avatar-eyes {
+  position: absolute;
+  top: 8px;
+  left: 5px;
+  right: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.eye {
+  width: 4px;
+  height: 4px;
+  background: #1e293b;
+  border-radius: 50%;
+}
+
+.weather-sunny {
+  background: linear-gradient(135deg, #fefce8 0%, #fffbeb 100%);
+  border-color: #fde047;
+}
+
+.weather-rain {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  border-color: #94a3b8;
+}
+
+.sun-glow {
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+  animation: pulse 4s infinite;
+}
+
+.rain-overlay {
+  position: absolute;
+  inset: 0;
+  background: url('https://raw.githubusercontent.com/NishanthKumarBS/habit-tracker/main/rain-pattern.png') repeat;
+  opacity: 0.1;
+  z-index: 1;
+  pointer-events: none;
+  animation: rain 1s linear infinite;
+}
+
+@keyframes rain {
+  from { background-position: 0 0; }
+  to { background-position: 50px 100px; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.1); opacity: 0.6; }
+  100% { transform: scale(1); opacity: 0.4; }
+}
+
+.biome-label {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--accent-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}

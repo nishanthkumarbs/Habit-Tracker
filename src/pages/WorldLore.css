@@ -1,0 +1,41 @@
+.lore-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.lore-card {
+  padding: 1.5rem;
+  position: relative;
+  border: 1px solid var(--surface-border);
+}
+
+.lore-card.locked {
+  opacity: 0.6;
+  filter: grayscale(1);
+}
+
+.lock-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  border-radius: var(--radius-lg);
+}
+
+.book-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.lore-text {
+  font-family: 'Inter', serif;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}

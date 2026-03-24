@@ -1,0 +1,89 @@
+.calendar-card {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.calendar-day-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.calendar-day-btn {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: none;
+  color: var(--text-primary);
+}
+
+.calendar-day-btn.selected {
+  background: var(--accent-primary);
+  color: white;
+}
+
+.calendar-day-btn.today {
+  border: 1px solid var(--accent-tertiary);
+}
+
+.calendar-dot {
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-tertiary);
+}
+
+.log-detail-card {
+  margin-bottom: 2rem;
+}
+
+.log-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.log-note {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  display: flex;
+  gap: 0.5rem;
+  border-left: 2px solid var(--accent-primary);
+}
+
+.ai-insight-card {
+  margin-bottom: 2rem;
+  border: 1px solid var(--accent-primary);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+}
+
+.radar-card {
+  margin-bottom: 2rem;
+  text-align: center;
+}
