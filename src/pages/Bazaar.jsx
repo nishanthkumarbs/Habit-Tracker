@@ -30,21 +30,26 @@ const Bazaar = ({ user }) => {
     const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single()
     if (data) {
       setProfile(data)
-      // Mock gems based on XP: 1 Gem per 10 XP
-      setGems(Math.floor((data.total_xp || 0) / 10))
+      setGems(data.gems || 0)
     }
   }
 
   const handleBuy = async (item) => {
     if (gems < item.price) return alert("Not enough gems! Keep crushing habits to earn more.")
     
+    const newGems = gems - item.price
+
     if (item.category === 'consumable') {
       const { error } = await supabase
         .from('profiles')
-        .update({ streak_shields: (profile.streak_shields || 0) + 1 })
+        .update({ 
+           streak_shields: (profile.streak_shields || 0) + 1,
+           gems: newGems
+        })
         .eq('id', user.id)
       
       if (!error) {
+        if ('vibrate' in navigator) navigator.vibrate(50)
         alert(`Shield Activated! You now have ${(profile.streak_shields || 0) + 1} shields.`)
         fetchProfile()
       }
@@ -54,10 +59,14 @@ const Bazaar = ({ user }) => {
     const newInventory = [...(profile.inventory || []), item.id]
     const { error } = await supabase
       .from('profiles')
-      .update({ inventory: newInventory })
+      .update({ 
+         inventory: newInventory,
+         gems: newGems
+      })
       .eq('id', user.id)
     
     if (!error) {
+       if ('vibrate' in navigator) navigator.vibrate(50)
        alert(`You bought the ${item.name}! Check your Profile Gear.`)
        fetchProfile()
     }

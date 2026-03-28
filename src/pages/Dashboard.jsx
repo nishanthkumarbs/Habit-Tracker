@@ -198,7 +198,7 @@ const Dashboard = ({ user }) => {
         <LayoutGroup>
           <motion.div layout className="habit-list">
             {todayHabits.map(habit => (
-              <HabitCard key={habit.id} habit={habit} onUpdate={fetchHabits} onSound={() => playSound('success')} />
+              <HabitCard key={habit.id} habit={habit} onUpdate={() => { fetchHabits(); loadProfile(); }} onSound={() => playSound('success')} profile={profile} />
             ))}
           </motion.div>
         </LayoutGroup>
@@ -222,7 +222,7 @@ const iconMap = {
   Code: <Code size={20} />
 }
 
-const HabitCard = ({ habit, onUpdate, onSound, isDisabled }) => {
+const HabitCard = ({ habit, onUpdate, onSound, isDisabled, profile }) => {
   const today = new Date().toISOString().split('T')[0]
   const log = habit.habit_logs?.find(l => l.completed_at === today)
   const currentValue = log?.current_value || 0
@@ -239,9 +239,19 @@ const HabitCard = ({ habit, onUpdate, onSound, isDisabled }) => {
     const newValue = Math.max(0, currentValue + (increment ? 1 : -1))
     
     if (newValue === target && currentValue < target) {
+      const unlockedSkills = profile?.unlocked_skills || []
+      const hasAlchemist = unlockedSkills.includes('gem_boost')
+      const hasWarrior = unlockedSkills.includes('boss_dmg')
+      const hasFocus = unlockedSkills.includes('focus_deep')
+
       const isRitualActive = localStorage.getItem('active_ritual')
-      const multiplier = isRitualActive ? 1.5 : 1
+      const multiplier = isRitualActive ? (hasFocus ? 1.7 : 1.5) : 1
       
+      const baseGems = 20
+      const alchemistMultiplier = hasAlchemist ? 1.05 : 1
+      const earnedGems = Math.floor(baseGems * multiplier * alchemistMultiplier)
+      const earnedStones = 1
+
       confetti({
         particleCount: 60,
         spread: 70,
@@ -253,7 +263,7 @@ const HabitCard = ({ habit, onUpdate, onSound, isDisabled }) => {
       if (isRitualActive) {
         const popup = document.createElement('div')
         popup.className = 'reward-popup'
-        popup.innerText = 'RITUAL BONUS! +75 GEMS (1.5x)'
+        popup.innerText = `RITUAL BONUS! +${earnedGems} GEMS (${multiplier}x)`
         popup.style.left = '50%'
         popup.style.top = '40%'
         document.body.appendChild(popup)
@@ -263,13 +273,42 @@ const HabitCard = ({ habit, onUpdate, onSound, isDisabled }) => {
       // Haptics
       if ('vibrate' in navigator) navigator.vibrate(50)
       
-      // Boss DMG Trigger
+      // Boss DMG Trigger & DB update
+      const dmgDealt = 50 + (hasWarrior ? 10 : 0)
       const dmgPopup = document.createElement('div')
       dmgPopup.className = 'dmg-popup'
-      dmgPopup.innerText = 'CRITICAL HIT! -50 BOSS HP'
+      dmgPopup.innerText = `CRITICAL HIT! -${dmgDealt} BOSS HP`
       dmgPopup.style.left = `${Math.random() * 80 + 10}%`
       document.body.appendChild(dmgPopup)
       setTimeout(() => dmgPopup.remove(), 1000)
+
+      // Update backend profile currencies
+      if (profile?.id) {
+         const { data: currProfile } = await supabase.from('profiles').select('gems, spirit_stones, total_xp').eq('id', profile.id).single()
+         if (currProfile) {
+            await supabase.from('profiles').update({
+               gems: (currProfile.gems || 0) + earnedGems,
+               spirit_stones: (currProfile.spirit_stones || 0) + earnedStones,
+               total_xp: (currProfile.total_xp || 0) + 50
+            }).eq('id', profile.id)
+         }
+         
+         // Boss HP Update if in tribe
+         const { data: tribeMember } = await supabase.from('tribe_members').select('tribe_id').eq('user_id', profile.id).maybeSingle()
+         if (tribeMember) {
+            const { data: tribe } = await supabase.from('tribes').select('boss_hp, fortress_wood, fortress_stone').eq('id', tribeMember.tribe_id).single()
+            if (tribe) {
+               // Also add fortress resources randomly
+               const woodDrop = Math.floor(Math.random() * 3) + 1
+               const stoneDrop = Math.floor(Math.random() * 2)
+               await supabase.from('tribes').update({ 
+                  boss_hp: Math.max(0, (tribe.boss_hp || 10000) - dmgDealt),
+                  fortress_wood: (tribe.fortress_wood || 0) + woodDrop,
+                  fortress_stone: (tribe.fortress_stone || 0) + stoneDrop
+               }).eq('id', tribeMember.tribe_id)
+            }
+         }
+      }
     }
 
     if (log) {

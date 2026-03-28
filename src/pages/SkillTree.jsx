@@ -13,6 +13,7 @@ const SkillTree = ({ user }) => {
   ])
 
   const [points, setPoints] = useState(0)
+  const [profile, setProfile] = useState(null)
 
   useEffect(() => {
     fetchProfile()
@@ -21,14 +22,31 @@ const SkillTree = ({ user }) => {
   const fetchProfile = async () => {
     const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single()
     if (data) {
-        setPoints(Math.floor(data.total_xp / 10)) // 1 skill point per 10 XP
-        // In a real app, we'd fetch unlocked skill IDs from a 'skills' table or JSON column
+        setProfile(data)
+        const totalEarnedPts = Math.floor((data.total_xp || 0) / 10)
+        setPoints(Math.max(0, totalEarnedPts - (data.insight_points_spent || 0)))
+        const unlockedIds = data.unlocked_skills || []
+        setSkills(prev => prev.map(s => ({ ...s, unlocked: unlockedIds.includes(s.id) })))
     }
   }
 
-  const unlockSkill = (id) => {
-    setSkills(skills.map(s => s.id === id ? { ...s, unlocked: true } : s))
-    alert(`Skill "${id.replace('_', ' ')}" unlocked! Its power is now yours.`)
+  const unlockSkill = async (id, cost) => {
+    if (!profile) return
+    const newUnlocked = [...(profile.unlocked_skills || []), id]
+    const newSpent = (profile.insight_points_spent || 0) + cost
+    
+    const { error } = await supabase.from('profiles').update({ 
+       unlocked_skills: newUnlocked,
+       insight_points_spent: newSpent
+    }).eq('id', user.id)
+    
+    if (!error) {
+       setProfile(prev => ({ ...prev, unlocked_skills: newUnlocked, insight_points_spent: newSpent }))
+       setPoints(prev => prev - cost)
+       setSkills(prev => prev.map(s => s.id === id ? { ...s, unlocked: true } : s))
+       if ('vibrate' in navigator) navigator.vibrate(50)
+       alert(`Skill "${id.replace('_', ' ')}" unlocked! Its power is now yours.`)
+    }
   }
 
   return (
@@ -46,7 +64,7 @@ const SkillTree = ({ user }) => {
             key={skill.id}
             whileHover={{ scale: 1.02 }}
             className={`glass-card skill-card ${skill.unlocked ? 'unlocked' : ''}`}
-            onClick={() => !skill.unlocked && points >= skill.cost && unlockSkill(skill.id)}
+            onClick={() => !skill.unlocked && points >= skill.cost && unlockSkill(skill.id, skill.cost)}
           >
             <div className="skill-icon-box">
               {skill.unlocked ? <Check size={24} color="#10b981" /> : skill.icon}

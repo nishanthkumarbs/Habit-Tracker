@@ -135,10 +135,10 @@ const Tribes = ({ user }) => {
              <div className="boss-sprite">👹</div>
              <div style={{ textAlign: 'center' }}>
                 <h4 style={{ color: '#ef4444', fontWeight: '800' }}>BOSS: THE SLOTH KING</h4>
-                <p style={{ fontSize: '0.7rem', opacity: 0.7 }}>Collective HP: 5000 / 10000</p>
+                <p style={{ fontSize: '0.7rem', opacity: 0.7 }}>Collective HP: {mytribe.boss_hp !== undefined ? mytribe.boss_hp : 10000} / 10000</p>
              </div>
              <div className="boss-health-bar">
-                <div className="boss-health-fill" style={{ width: '50%' }} />
+                <div className="boss-health-fill" style={{ width: `${Math.max(0, ((mytribe.boss_hp !== undefined ? mytribe.boss_hp : 10000) / 10000) * 100)}%` }} />
              </div>
              <p style={{ fontSize: '0.75rem', textAlign: 'center', fontStyle: 'italic' }}>
                 Every habit your tribe completes deals 50 DMG. Defeat him by Sunday for the **"Dragonslayer"** badge!
@@ -154,12 +154,12 @@ const Tribes = ({ user }) => {
              </div>
              <div className="fortress-visual">🏰</div>
              <div className="resource-grid">
-                <div className="res-item">🪵 120 Wood</div>
-                <div className="res-item">🪨 85 Stone</div>
+                <div className="res-item">🪵 {mytribe.fortress_wood || 0} Wood</div>
+                <div className="res-item">🪨 {mytribe.fortress_stone || 0} Stone</div>
              </div>
-             <div className="fortress-progress-label">Building "The Grand Citadel" - 45%</div>
+             <div className="fortress-progress-label">Building "The Grand Citadel" -  {Math.min(100, Math.floor(((mytribe.fortress_wood||0) + (mytribe.fortress_stone||0)) / 5))}%</div>
              <div className="boss-health-bar" style={{ height: '8px', background: 'var(--surface-border)' }}>
-                <div className="boss-health-fill" style={{ width: '45%', background: 'var(--accent-primary)' }} />
+                <div className="boss-health-fill" style={{ width: `${Math.min(100, (((mytribe.fortress_wood||0) + (mytribe.fortress_stone||0)) / 5))}%`, background: 'var(--accent-primary)' }} />
              </div>
              <p style={{ fontSize: '0.7rem', opacity: 0.6, marginTop: '0.8rem', textAlign: 'center' }}>
                 Complete habits to earn building materials. Constructing defensive towers reduces Boss damage to the tribe!

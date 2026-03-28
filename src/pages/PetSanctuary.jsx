@@ -26,20 +26,46 @@ const PetSanctuary = ({ user }) => {
   const nextLevelXp = pet.level * 200
   const progress = (pet.xp / nextLevelXp) * 100
 
-  const handleFeed = async () => {
-    const newXp = pet.xp + 50
+  const handleTrain = async (type) => {
+    let costType = 'spirit_stones'
+    let costAmount = 0
+    let xpGain = 0
+
+    if (type === 'feed') {
+       costAmount = 1; xpGain = 50; costType = 'spirit_stones'
+    } else if (type === 'speed') {
+       costAmount = 50; xpGain = 100; costType = 'gems'
+    } else if (type === 'aura') {
+       costAmount = 200; xpGain = 400; costType = 'gems'
+    }
+
+    if ((profile[costType] || 0) < costAmount) {
+       return alert(`Not enough ${costType.replace('_', ' ')}! You need ${costAmount}.`)
+    }
+
+    const newCurrency = (profile[costType] || 0) - costAmount
+    
+    let newXp = pet.xp + xpGain
     let newLevel = pet.level
     let newIcon = pet.icon
 
     if (newXp >= nextLevelXp) {
-        newLevel += 1
+        newLevel += Math.floor(newXp / nextLevelXp)
+        newXp = newXp % nextLevelXp
         if (newLevel >= 5) newIcon = '🐉' // Evolve!
     }
 
-    const newStats = { ...pet, xp: newXp % nextLevelXp, level: newLevel, icon: newIcon }
-    const { error } = await supabase.from('profiles').update({ pet_stats: newStats }).eq('id', user.id)
+    const newStats = { ...pet, xp: newXp, level: newLevel, icon: newIcon }
+    
+    const { error } = await supabase.from('profiles').update({ 
+       pet_stats: newStats,
+       [costType]: newCurrency
+    }).eq('id', user.id)
+    
     if (!error) {
         setPet(newStats)
+        setProfile({ ...profile, [costType]: newCurrency })
+        if ('vibrate' in navigator) navigator.vibrate(50)
     }
   }
 
@@ -65,18 +91,27 @@ const PetSanctuary = ({ user }) => {
         </div>
       </div>
 
+      <div className="pet-resources" style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginBottom: '1rem', fontSize: '0.9rem' }}>
+         <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', background: 'rgba(0,0,0,0.2)', padding: '0.4rem 0.8rem', borderRadius: '1rem' }}>
+             <Heart size={14} color="#f43f5e" /> {profile?.spirit_stones || 0} Stones
+         </span>
+         <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', background: 'rgba(0,0,0,0.2)', padding: '0.4rem 0.8rem', borderRadius: '1rem' }}>
+             <Star size={14} color="#06b6d4" /> {profile?.gems || 0} Gems
+         </span>
+      </div>
+
       <div className="pet-actions-grid">
-        <button onClick={handleFeed} className="glass-card pet-action-btn">
+        <button onClick={() => handleTrain('feed')} className="glass-card pet-action-btn">
           <Heart size={20} color="#f43f5e" />
-          <span>Feed Spirit Stone</span>
+          <span>Feed (1 Stone)</span>
         </button>
-        <button className="glass-card pet-action-btn">
+        <button onClick={() => handleTrain('speed')} className="glass-card pet-action-btn">
           <Zap size={20} color="#f59e0b" />
-          <span>Train Speed</span>
+          <span>Speed (50 Gems)</span>
         </button>
-        <button className="glass-card pet-action-btn">
+        <button onClick={() => handleTrain('aura')} className="glass-card pet-action-btn">
           <Star size={20} color="#06b6d4" />
-          <span>Bestow Aura</span>
+          <span>Aura (200 Gems)</span>
         </button>
       </div>
 
